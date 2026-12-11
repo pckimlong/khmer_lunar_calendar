@@ -70,6 +70,7 @@ dart run tool/benchmark.dart
 1. Bump `version:` in `pubspec.yaml` and add a matching `## <version>` section
    to `CHANGELOG.md`.
 2. Merge to `main`. `release.yml` checks, tests, tags `v<version>` and creates a
-   GitHub release; the tag triggers `publish.yml`, which publishes to pub.dev.
+   GitHub release, then starts `publish.yml` on the tag, which publishes to
+   pub.dev. No secrets are needed.
 
 `lib/` changes merged without a version bump fail the release workflow.
