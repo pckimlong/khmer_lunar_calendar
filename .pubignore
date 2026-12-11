@@ -1,0 +1,6 @@
+# Same as .gitignore, plus repo-only files.
+.dart_tool/
+build/
+pubspec.lock
+.github/
+tool/

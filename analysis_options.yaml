@@ -1,0 +1,16 @@
+include: package:lints/recommended.yaml
+
+formatter:
+  page_width: 100
+
+analyzer:
+  exclude:
+    # Verbatim copy of the original implementation, kept only as a test oracle.
+    - test/legacy/**
+
+linter:
+  rules:
+    - prefer_final_locals
+    - prefer_final_fields
+    - require_trailing_commas
+    - public_member_api_docs
