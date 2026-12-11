@@ -23,11 +23,25 @@ jobs:
       - name: Setup Dart
         uses: dart-lang/setup-dart@v1
 
+      - name: Skip if this version is already on pub.dev
+        id: published
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if curl -sf "https://pub.dev/api/packages/khmer_lunar_calendar/versions/$VERSION" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "$VERSION is already on pub.dev (e.g. the first, manual publish); skipping."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Get dependencies
+        if: steps.published.outputs.exists == 'false'
         run: dart pub get
 
       - name: Test
+        if: steps.published.outputs.exists == 'false'
         run: dart test
 
       - name: Publish to pub.dev
+        if: steps.published.outputs.exists == 'false'
         run: dart pub publish --force
