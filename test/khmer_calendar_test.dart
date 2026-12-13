@@ -46,6 +46,13 @@ void main() {
     expect(KhmerFormat.digits(2570), '២៥៧០');
     expect(KhmerFormat.digits('6:10'), '៦:១០');
     expect(KhmerFormat.time(DateTime.utc(2026, 1, 1, 6, 5)), '៦:០៥');
+    expect(KhmerFormat.time(DateTime.utc(2026, 1, 1, 6, 9, 29)), '៦:០៩');
+    expect(KhmerFormat.time(DateTime.utc(2026, 1, 1, 6, 9, 30)), '៦:១០');
+    expect(KhmerFormat.time(DateTime.utc(2026, 1, 1, 11, 59, 45)), '១២:០០');
+    expect(
+      KhmerFormat.roundToMinute(DateTime.utc(2026, 1, 1, 6, 9, 40, 500)),
+      DateTime.utc(2026, 1, 1, 6, 10),
+    );
     expect(KhmerFormat.gregorianDate(DateTime(2026, 12, 11)), 'ថ្ងៃទី ១១ ខែធ្នូ ឆ្នាំ ២០២៦');
     expect(KhmerFormat.weekday(DateTime(2026, 12, 11)), 'សុក្រ');
   });

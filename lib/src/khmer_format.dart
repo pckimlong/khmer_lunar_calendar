@@ -43,9 +43,26 @@ abstract final class KhmerFormat {
   /// Khmer name of [date]'s Gregorian month.
   static String month(DateTime date) => months[date.month - 1];
 
-  /// [time] as `H:mm` in Khmer numerals, e.g. `៦:១០`.
-  static String time(DateTime time) =>
-      digits('${time.hour}:${time.minute.toString().padLeft(2, '0')}');
+  /// [time] as `H:mm` in Khmer numerals, e.g. `៦:១០`, rounded to the
+  /// nearest minute (6:09:40 shows as `៦:១០`).
+  static String time(DateTime time) {
+    final t = roundToMinute(time);
+    return digits('${t.hour}:${t.minute.toString().padLeft(2, '0')}');
+  }
+
+  /// [time] rounded to the nearest minute, with seconds and smaller units
+  /// set to zero. Use it before formatting sun times with your own
+  /// formatter, so they match printed Khmer calendars.
+  static DateTime roundToMinute(DateTime time) {
+    final whole = time.subtract(
+      Duration(
+        seconds: time.second,
+        milliseconds: time.millisecond,
+        microseconds: time.microsecond,
+      ),
+    );
+    return time.second >= 30 ? whole.add(const Duration(minutes: 1)) : whole;
+  }
 
   /// Gregorian date in Khmer, e.g. `ថ្ងៃទី ១១ ខែធ្នូ ឆ្នាំ ២០២៦`.
   static String gregorianDate(DateTime date) =>
