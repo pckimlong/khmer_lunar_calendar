@@ -1,6 +1,6 @@
 name: khmer_lunar_calendar
 description: Khmer lunar calendar for Dart. Lunar dates, sila days, Buddhist Era, zodiac year, Khmer New Year and sunrise times for Cambodia.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/pckimlong/khmer_lunar_calendar
 issue_tracker: https://github.com/pckimlong/khmer_lunar_calendar/issues
 topics:

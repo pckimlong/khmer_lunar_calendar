@@ -1,3 +1,8 @@
+## 0.1.1
+
+- `KhmerFormat.time` now rounds to the nearest minute instead of cutting off the seconds, so sunrise at 6:09:40 shows as `៦:១០`, as printed Khmer calendars show it.
+- New `KhmerFormat.roundToMinute` for apps that format sun times with their own formatter.
+
 ## 0.1.0
 
 - First release, extracted from the Napoleon Horoscope app.
